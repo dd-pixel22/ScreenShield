@@ -1,10 +1,11 @@
 
 /* ==========================================
    SCREENSHIELD
-   Frontend Controller - Version 0.3
+   Frontend Controller - Version 0.4
    ========================================== */
 
-// PAGE NAVIGATION
+
+// 1. PAGE NAVIGATION
 
 const navLinks = document.querySelectorAll(".nav-link");
 const pages = document.querySelectorAll(".page");
@@ -29,11 +30,16 @@ function openPage(target) {
     );
   });
 
-  pageTitle.textContent =
-    target.charAt(0).toUpperCase() + target.slice(1);
+  if (pageTitle) {
+    pageTitle.textContent =
+      target.charAt(0).toUpperCase() + target.slice(1);
+  }
 
   window.location.hash = target;
 }
+
+
+// Sidebar navigation
 
 navLinks.forEach(link => {
   link.addEventListener("click", event => {
@@ -43,7 +49,7 @@ navLinks.forEach(link => {
 });
 
 
-// SHARING SESSION STATE
+// 2. SHARING SESSION ELEMENTS
 
 let sharing = false;
 let sharingMode = null;
@@ -66,47 +72,79 @@ const overviewStatus =
 const overviewDescription =
   document.getElementById("overview-description");
 
+const overviewShare =
+  document.getElementById("overview-share");
 
-// UPDATE INTERFACE
+const overviewToggle =
+  document.getElementById("overview-toggle");
+
+
+// 3. UPDATE STATUS
 
 function updateSharingInterface() {
 
   if (sharing) {
 
-    sharingStatus.textContent = "Sharing workflow selected";
+    if (sharingStatus) {
+      sharingStatus.textContent = "Preview mode";
+    }
 
-    sharingBadge.textContent = "PREVIEW ONLY";
+    if (sharingBadge) {
+      sharingBadge.textContent = "PREVIEW ONLY";
+    }
 
-    sharingDescription.textContent =
-      "Sharing mode selected. Real screen capture is not connected yet.";
+    if (sharingDescription) {
+      sharingDescription.textContent =
+        sharingMode === "choose"
+          ? "Choose Screen mode selected. Actual Windows screen capture is not connected yet."
+          : "Quick Share mode selected. Actual Windows screen capture is not connected yet.";
+    }
 
-    overviewStatus.textContent = "Preview mode selected";
+    if (overviewStatus) {
+      overviewStatus.textContent = "Preview mode";
+    }
 
-    overviewDescription.textContent =
-      "No screen is currently being captured or transmitted.";
+    if (overviewDescription) {
+      overviewDescription.textContent =
+        "No screen is currently being captured or transmitted.";
+    }
 
-    stopButton.disabled = false;
+    if (stopButton) {
+      stopButton.disabled = false;
+    }
 
   } else {
 
-    sharingStatus.textContent = "Not sharing";
+    if (sharingStatus) {
+      sharingStatus.textContent = "Not sharing";
+    }
 
-    sharingBadge.textContent = "INACTIVE";
+    if (sharingBadge) {
+      sharingBadge.textContent = "INACTIVE";
+    }
 
-    sharingDescription.textContent =
-      "Choose a sharing mode to begin.";
+    if (sharingDescription) {
+      sharingDescription.textContent =
+        "Choose a sharing mode to begin.";
+    }
 
-    overviewStatus.textContent = "Not sharing";
+    if (overviewStatus) {
+      overviewStatus.textContent = "Not sharing";
+    }
 
-    overviewDescription.textContent =
-      "Your screen is not currently being shared.";
+    if (overviewDescription) {
+      overviewDescription.textContent =
+        "Your screen is not currently being shared.";
+    }
 
-    stopButton.disabled = true;
+    if (stopButton) {
+      stopButton.disabled = true;
+    }
   }
 }
 
 
-// SELECT SCREEN MODE
+// 4. CHOOSE SCREEN
 
 function chooseScreen() {
 
@@ -117,13 +155,11 @@ function chooseScreen() {
 
   openPage("sharing");
 
-  console.log(
-    "Screen selection workflow selected. Windows capture engine is not connected."
-  );
+  console.log("Choose Screen preview selected.");
 }
 
 
-// QUICK SHARE MODE
+// 5. QUICK SHARE
 
 function quickShare() {
 
@@ -134,13 +170,11 @@ function quickShare() {
 
   openPage("sharing");
 
-  console.log(
-    "Quick share workflow selected. Windows capture engine is not connected."
-  );
+  console.log("Quick Share preview selected.");
 }
 
 
-// STOP SHARING
+// 6. STOP SHARING
 
 function stopSharing() {
 
@@ -149,75 +183,92 @@ function stopSharing() {
 
   updateSharingInterface();
 
-  console.log("Sharing preview stopped.");
+  console.log("Preview stopped.");
 }
 
 
-// BUTTON CONNECTIONS
+// 7. CONNECT BUTTONS
 
-document
-  .getElementById("choose-screen")
-  .addEventListener("click", chooseScreen);
+const chooseButton =
+  document.getElementById("choose-screen");
 
-document
-  .getElementById("quick-share")
-  .addEventListener("click", quickShare);
+const quickButton =
+  document.getElementById("quick-share");
 
-stopButton.addEventListener(
-  "click",
-  stopSharing
-);
+if (chooseButton) {
+  chooseButton.addEventListener("click", chooseScreen);
+}
+
+if (quickButton) {
+  quickButton.addEventListener("click", quickShare);
+}
+
+if (stopButton) {
+  stopButton.addEventListener("click", stopSharing);
+}
 
 
-// OVERVIEW BUTTONS
+// 8. OVERVIEW BUTTONS
 
-document
-  .getElementById("overview-share")
-  .addEventListener("click", () => {
+if (overviewShare) {
+  overviewShare.addEventListener("click", () => {
     openPage("sharing");
   });
+}
 
-document
-  .getElementById("overview-toggle")
-  .addEventListener("click", () => {
+if (overviewToggle) {
+  overviewToggle.addEventListener("click", () => {
     openPage("sharing");
   });
+}
 
 
-// KEYBOARD SHORTCUT
+// 9. SCREENSHIELD KEYBOARD SHORTCUT
 
-// Website version:
-// Ctrl + Shift + S opens the Screen Sharing page.
-//
-// Desktop version:
-// A global Windows shortcut will be implemented
-// separately using C# and Windows APIs.
+/*
+   WEBSITE SHORTCUT:
+   ALT + SHIFT + S
+
+   This opens the Screen Sharing page
+   while the website is focused.
+
+   CTRL + SHIFT + S is reserved by
+   Microsoft Edge for Web Capture.
+
+   WINDOWS DESKTOP VERSION:
+   A separate system-wide shortcut will
+   be implemented using C#.
+*/
 
 document.addEventListener("keydown", event => {
 
-  if (
-    event.ctrlKey &&
+  const isScreenShieldShortcut =
+    event.altKey &&
     event.shiftKey &&
-    event.key.toLowerCase() === "s"
-  ) {
+    event.key.toLowerCase() === "s";
+
+  if (isScreenShieldShortcut) {
 
     event.preventDefault();
+    event.stopPropagation();
 
     openPage("sharing");
-
   }
 
 });
 
 
-// INITIALISE APPLICATION
+// 10. INITIALISE APPLICATION
 
 updateSharingInterface();
 
 const initialPage =
   window.location.hash.replace("#", "");
 
-if (initialPage && document.getElementById(initialPage)) {
+if (
+  initialPage &&
+  document.getElementById(initialPage)
+) {
   openPage(initialPage);
 } else {
   openPage("overview");
