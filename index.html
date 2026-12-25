@@ -8,161 +8,216 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <h2 class="logo">◈ ScreenShield</h2>
-      <p class="side-label">WORKSPACE</p>
-      <nav>
-        <a href="#overview" class="nav-link active" data-page="overview">▦ Overview</a>
-        <a href="#protection" class="nav-link" data-page="protection">◈ Protection</a>
-        <a href="#settings" class="nav-link" data-page="settings">⚙ Settings</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span>
-        Local preview mode
+<div class="app">
+
+  <aside class="sidebar">
+    <h2 class="logo">◈ ScreenShield</h2>
+    <p class="side-label">WORKSPACE</p>
+
+    <nav>
+      <a href="#overview" class="nav-link active" data-page="overview">▦ Overview</a>
+      <a href="#sharing" class="nav-link" data-page="sharing">▣ Screen Sharing</a>
+      <a href="#protection" class="nav-link" data-page="protection">◈ Protection</a>
+      <a href="#settings" class="nav-link" data-page="settings">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      Local preview mode
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRIVACY WORKSPACE</p>
+        <h1 id="page-title">Overview</h1>
       </div>
-    </aside>
+      <div class="top-right">
+        <span class="system-label">● System ready</span>
+        <div class="avatar">S</div>
+      </div>
+    </header>
 
-    <main class="main">
-      <header class="topbar">
+    <!-- OVERVIEW -->
+    <section class="page active" id="overview">
+      <div class="welcome">
         <div>
-          <p class="eyebrow">PRIVACY WORKSPACE</p>
-          <h1 id="page-title">Overview</h1>
+          <p class="eyebrow">YOUR PRIVACY, PROTECTED</p>
+          <h2>Share freely.<br><span>Stay private.</span></h2>
+          <p class="muted">Protect sensitive information while sharing your screen in real time.</p>
+          <button class="primary-btn" id="overview-share">Start screen sharing</button>
         </div>
-        <div class="top-right">
-          <span class="system-label">● System ready</span>
-          <div class="avatar">S</div>
-        </div>
-      </header>
+        <div class="shield-art">◈</div>
+      </div>
 
-      <section class="page active" id="overview">
-        <div class="welcome">
+      <div class="section-heading"><h2>Protection overview</h2></div>
+
+      <div class="dashboard-grid">
+        <div class="panel status-panel">
+          <span class="eyebrow">SESSION STATUS</span>
+          <h2 id="overview-status">Not sharing</h2>
+          <p class="muted" id="overview-description">Your screen is not currently being shared.</p>
+          <button class="primary-btn" id="overview-toggle">Open sharing</button>
+        </div>
+
+        <div class="panel">
+          <span class="eyebrow">GLOBAL SHORTCUT</span>
+          <h2 class="shortcut">Ctrl + Shift + S</h2>
+          <p class="muted">Opens the ScreenShield sharing workflow in the desktop application.</p>
+        </div>
+      </div>
+
+      <div class="section-heading"><h2>Privacy preferences</h2></div>
+      <div class="panel">
+        <div class="preference-list">
+          <label><span>Sensitive text detection</span><input type="checkbox" checked></label>
+          <label><span>Notification privacy</span><input type="checkbox" checked></label>
+          <label><span>Visual privacy detection</span><input type="checkbox" checked></label>
+          <label><span>Automatic masking</span><input type="checkbox" checked></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN SHARING -->
+    <section class="page" id="sharing">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">LIVE SCREEN PROTECTION</p>
+          <h2>Screen sharing,<br><span>made private.</span></h2>
+          <p class="muted">Choose how you want to share your screen with privacy protection.</p>
+        </div>
+        <div class="shield-art">▣</div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Choose sharing mode</h2>
+        <span class="tag cyan-tag">TWO MODES</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel mode-card">
+          <div class="mode-icon">▣</div>
+          <h3>Choose screen</h3>
+          <p class="muted">Select a display or screen source before starting your session.</p>
+          <button class="primary-btn mode-button" id="choose-screen">Choose a screen</button>
+        </div>
+
+        <div class="panel mode-card">
+          <div class="mode-icon">⚡</div>
+          <h3>Quick share</h3>
+          <p class="muted">Use your configured primary display as the sharing source.</p>
+          <button class="primary-btn mode-button" id="quick-share">Quick share</button>
+        </div>
+      </div>
+
+      <div class="section-heading"><h2>Sharing session</h2></div>
+
+      <div class="panel">
+        <div class="panel-top">
           <div>
-            <p class="eyebrow">YOUR PRIVACY, PROTECTED</p>
-            <h2>Share freely.<br><span>Stay private.</span></h2>
-            <p class="muted">ScreenShield helps protect sensitive information while you share your screen.</p>
+            <span class="eyebrow">CURRENT SESSION</span>
+            <h2 id="sharing-status">Not sharing</h2>
           </div>
-          <div class="shield-art">◈</div>
+          <span class="tag" id="sharing-badge">INACTIVE</span>
         </div>
 
-        <div class="section-heading">
-          <h2>Protection overview</h2>
-          <span class="muted">Live session controls</span>
+        <p class="muted" id="sharing-description">
+          Choose a sharing mode to begin.
+        </p>
+
+        <div class="session-actions">
+          <button class="primary-btn" id="stop-sharing" disabled>Stop sharing</button>
         </div>
+      </div>
 
-        <div class="dashboard-grid">
-          <div class="panel status-panel">
-            <div class="panel-top">
-              <span class="eyebrow">PROTECTION STATUS</span>
-              <span class="status-dot" id="status-dot"></span>
-            </div>
-            <h2 id="status-title">Protection inactive</h2>
-            <p class="muted" id="status-description">Start a preview session to test the interface.</p>
-            <button id="toggle-protection" class="primary-btn">Start protection</button>
-          </div>
+      <div class="section-heading"><h2>Live output preview</h2></div>
 
-          <div class="panel">
-            <span class="eyebrow">EMERGENCY SHORTCUT</span>
-            <h2 class="shortcut">Ctrl + Shift + S</h2>
-            <p class="muted">Planned global protection toggle.</p>
-          </div>
-        </div>
-
-        <div class="section-heading">
-          <h2>Screen output</h2>
-          <span class="muted">Preview layout</span>
-        </div>
-
-        <div class="dashboard-grid">
-          <div class="panel">
-            <div class="panel-top">
-              <h3>Original screen</h3>
-              <span class="tag">LOCAL VIEW</span>
-            </div>
-            <div class="screen-preview original">
-              <div class="preview-window">
-                <div class="window-dots">● ● ●</div>
-                <p>Presenter's screen</p>
-                <span>Your original content remains unchanged.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-top">
-              <h3>Protected output</h3>
-              <span class="tag cyan-tag">AUDIENCE VIEW</span>
-            </div>
-            <div class="screen-preview protected">
-              <div class="preview-window">
-                <div class="window-dots">● ● ●</div>
-                <p>Protected preview</p>
-                <span>Filtered output will appear here.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel preferences">
-          <div>
-            <h3>Privacy preferences</h3>
-            <p class="muted">Choose what the protection engine should look for.</p>
-          </div>
-          <div class="preference-list">
-            <label><span>Sensitive text detection</span><input type="checkbox" checked></label>
-            <label><span>Notification privacy</span><input type="checkbox" checked></label>
-            <label><span>Visual privacy detection</span><input type="checkbox" checked></label>
-            <label><span>Automatic masking</span><input type="checkbox" checked></label>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="protection">
-        <div class="section-heading">
-          <h2>Protection controls</h2>
-          <span class="tag cyan-tag">CONFIGURATION</span>
-        </div>
+      <div class="dashboard-grid">
         <div class="panel">
-          <h3>Detection settings</h3>
-          <p class="muted">These are frontend preferences for the future detection engine.</p>
-          <div class="preference-list">
-            <label><span>Detect sensitive text</span><input type="checkbox" checked></label>
-            <label><span>Detect OTP-like patterns</span><input type="checkbox" checked></label>
-            <label><span>Detect private notifications</span><input type="checkbox" checked></label>
-            <label><span>Detect sensitive visual content</span><input type="checkbox" checked></label>
-            <label><span>Enable automatic masking</span><input type="checkbox" checked></label>
+          <h3>Original screen</h3>
+          <span class="tag">LOCAL VIEW</span>
+          <div class="screen-preview original">
+            <div class="preview-window">
+              <div class="window-dots">● ● ●</div>
+              <p>Original screen</p>
+              <span>Your local display remains unchanged.</span>
+            </div>
           </div>
         </div>
-        <div class="panel">
-          <h3>Protection behaviour</h3>
-          <p class="muted">The planned engine will process the outgoing screen separately from your local display.</p>
-          <div class="info-strip">◈ Local screen: unchanged</div>
-          <div class="info-strip">◈ Audience output: privacy-filtered</div>
-        </div>
-      </section>
 
-      <section class="page" id="settings">
-        <div class="section-heading">
-          <h2>Application settings</h2>
-        </div>
         <div class="panel">
-          <h3>General</h3>
-          <div class="preference-list">
-            <label><span>Launch on startup</span><input type="checkbox"></label>
-            <label><span>Enable keyboard shortcut</span><input type="checkbox" checked></label>
-            <label><span>Run protection locally</span><input type="checkbox" checked></label>
+          <h3>Protected output</h3>
+          <span class="tag cyan-tag">AUDIENCE VIEW</span>
+          <div class="screen-preview protected">
+            <div class="preview-window">
+              <div class="window-dots">● ● ●</div>
+              <p>Protected stream</p>
+              <span>Filtered live output will appear here.</span>
+            </div>
           </div>
         </div>
-        <div class="panel">
-          <h3>About ScreenShield</h3>
-          <p class="muted">Version 0.1 — Frontend prototype</p>
-          <p class="muted">Share freely. Stay private.</p>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <footer>ScreenShield © 2026 · Privacy-first screen sharing</footer>
-    </main>
-  </div>
-  <script src="script.js"></script>
+    <!-- PROTECTION -->
+    <section class="page" id="protection">
+      <div class="section-heading">
+        <h2>Protection controls</h2>
+        <span class="tag cyan-tag">CONFIGURATION</span>
+      </div>
+
+      <div class="panel">
+        <h3>Detection settings</h3>
+        <p class="muted">Configure what the future detection engine should look for.</p>
+        <div class="preference-list">
+          <label><span>Detect sensitive text</span><input type="checkbox" checked></label>
+          <label><span>Detect OTP-like patterns</span><input type="checkbox" checked></label>
+          <label><span>Detect private notifications</span><input type="checkbox" checked></label>
+          <label><span>Detect sensitive visual content</span><input type="checkbox" checked></label>
+          <label><span>Enable automatic masking</span><input type="checkbox" checked></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Protection behaviour</h3>
+        <div class="info-strip">◈ Local screen: unchanged</div>
+        <div class="info-strip">◈ Audience output: privacy-filtered</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+      <div class="section-heading"><h2>Application settings</h2></div>
+
+      <div class="panel">
+        <h3>General</h3>
+        <div class="preference-list">
+          <label><span>Launch on startup</span><input type="checkbox"></label>
+          <label><span>Enable keyboard shortcut</span><input type="checkbox" checked></label>
+          <label><span>Run protection locally</span><input type="checkbox" checked></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Sharing preferences</h3>
+        <div class="preference-list">
+          <label><span>Remember preferred display</span><input type="checkbox" checked></label>
+          <label><span>Open sharing window on shortcut</span><input type="checkbox" checked></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>About ScreenShield</h3>
+        <p class="muted">Version 0.2 — Frontend prototype</p>
+        <p class="muted">Share freely. Stay private.</p>
+      </div>
+    </section>
+
+    <footer>ScreenShield © 2026 · Privacy-first screen sharing</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
