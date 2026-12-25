@@ -3,55 +3,103 @@ const navLinks = document.querySelectorAll(".nav-link");
 const pages = document.querySelectorAll(".page");
 const pageTitle = document.getElementById("page-title");
 
+function openPage(target) {
+  navLinks.forEach(link => {
+    link.classList.toggle("active", link.dataset.page === target);
+  });
+
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === target);
+  });
+
+  pageTitle.textContent =
+    target.charAt(0).toUpperCase() + target.slice(1);
+}
+
 navLinks.forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
-
-    const target = link.dataset.page;
-
-    navLinks.forEach(item => item.classList.remove("active"));
-    pages.forEach(page => page.classList.remove("active"));
-
-    link.classList.add("active");
-    document.getElementById(target).classList.add("active");
-
-    pageTitle.textContent =
-      target.charAt(0).toUpperCase() + target.slice(1);
+    openPage(link.dataset.page);
   });
 });
 
-// Frontend demonstration only — not real screen protection.
-let isActive = false;
+// FRONTEND PREVIEW ONLY
+// Actual protected screen capture will be implemented in the Windows engine.
 
-const toggleButton = document.getElementById("toggle-protection");
-const statusTitle = document.getElementById("status-title");
-const statusDescription = document.getElementById("status-description");
-const statusDot = document.getElementById("status-dot");
+let sharing = false;
+let sharingMode = "";
 
-function toggleProtection() {
-  isActive = !isActive;
+const sharingStatus = document.getElementById("sharing-status");
+const sharingBadge = document.getElementById("sharing-badge");
+const sharingDescription = document.getElementById("sharing-description");
+const stopButton = document.getElementById("stop-sharing");
 
-  toggleButton.textContent = isActive
-    ? "Stop preview"
-    : "Start protection";
+const overviewStatus = document.getElementById("overview-status");
+const overviewDescription = document.getElementById("overview-description");
+const overviewToggle = document.getElementById("overview-toggle");
 
-  statusTitle.textContent = isActive
-    ? "Preview session active"
-    : "Protection inactive";
+function startSharing(mode) {
+  sharing = true;
+  sharingMode = mode;
 
-  statusDescription.textContent = isActive
-    ? "Demo mode is running. No real screen is being filtered."
-    : "Start a preview session to test the interface.";
+  sharingStatus.textContent = "Sharing workflow selected";
+  sharingBadge.textContent = "PREVIEW MODE";
 
-  statusDot.style.background = isActive ? "#39d5a0" : "#78879a";
+  sharingDescription.textContent =
+    mode === "choose"
+      ? "Screen selection workflow selected. Actual capture will be connected to the Windows engine."
+      : "Quick share selected. Actual primary-display capture will be connected to the Windows engine.";
+
+  stopButton.disabled = false;
+
+  overviewStatus.textContent = "Sharing workflow selected";
+  overviewDescription.textContent = "Frontend preview only — no screen is being transmitted.";
+  overviewToggle.textContent = "Open sharing";
+
+  openPage("sharing");
 }
 
-toggleButton.addEventListener("click", toggleProtection);
+function stopSharing() {
+  sharing = false;
+  sharingMode = "";
 
-// Shortcut works only while this browser page is open and focused.
+  sharingStatus.textContent = "Not sharing";
+  sharingBadge.textContent = "INACTIVE";
+  sharingDescription.textContent = "Choose a sharing mode to begin.";
+
+  stopButton.disabled = true;
+
+  overviewStatus.textContent = "Not sharing";
+  overviewDescription.textContent = "Your screen is not currently being shared.";
+}
+
+document.getElementById("choose-screen").addEventListener("click", () => {
+  startSharing("choose");
+});
+
+document.getElementById("quick-share").addEventListener("click", () => {
+  startSharing("quick");
+});
+
+stopButton.addEventListener("click", stopSharing);
+
+document.getElementById("overview-share").addEventListener("click", () => {
+  openPage("sharing");
+});
+
+overviewToggle.addEventListener("click", () => {
+  openPage("sharing");
+});
+
+// Browser-tab shortcut demonstration.
+// A true system-wide shortcut requires the Windows desktop application.
 document.addEventListener("keydown", event => {
-  if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s") {
+  if (
+    event.ctrlKey &&
+    event.shiftKey &&
+    event.key.toLowerCase() === "s"
+  ) {
     event.preventDefault();
-    toggleProtection();
+    openPage("sharing");
   }
 });
