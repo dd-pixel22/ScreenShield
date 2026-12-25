@@ -408,3 +408,52 @@ footer {
     display: none;
   }
 }
+
+/* Screen Sharing page additions */
+
+.mode-card {
+  padding: 26px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.mode-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(30, 55, 80, .08);
+}
+
+.mode-icon {
+  width: 48px;
+  height: 48px;
+  background: #e8f4fa;
+  color: #087eaa;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.mode-button {
+  width: 100%;
+}
+
+.session-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
+.primary-btn:disabled {
+  background: #dce4ec;
+  color: #8a98a8;
+  cursor: not-allowed;
+}
+
+.original {
+  background: #f2f6fa;
+}
+
+.protected {
+  background: #eaf6f8;
+}
+
